@@ -1,7 +1,7 @@
 {
   "name": "orven-back",
   "version": "1.0.0",
-  "description": "API REST de la relojeria ORVEN - Parcial 2 Aplicaciones Hibridas",
+  "description": "API REST de la relojeria ORVEN - Aplicaciones Hibridas",
   "main": "main.js",
   "type": "module",
   "scripts": {
@@ -11,6 +11,9 @@
   },
   "author": "",
   "license": "ISC",
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cors": "^2.8.5",

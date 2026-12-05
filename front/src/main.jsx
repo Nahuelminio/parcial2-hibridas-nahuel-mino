@@ -6,7 +6,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "./styles.css";
 import Layout from "./components/Layout.jsx";
-import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import PrivateRoute from "./components/PrivateRoute.jsx";
 import Loading from "./components/Loading.jsx";
 import { SessionProvider } from "./context/session.context.jsx";
 
@@ -40,19 +40,19 @@ const router = createBrowserRouter([
       { path: "logout", element: page(<Logout />) },
       {
         path: "admin/productos",
-        element: page(<ProtectedRoute element={<AdminProductos />} roles={["admin"]} />),
+        element: page(<PrivateRoute element={<AdminProductos />} roles={["admin"]} />),
       },
       {
         path: "admin/productos/nuevo",
-        element: page(<ProtectedRoute element={<NuevoProducto />} roles={["admin"]} />),
+        element: page(<PrivateRoute element={<NuevoProducto />} roles={["admin"]} />),
       },
       {
         path: "admin/productos/editar/:id",
-        element: page(<ProtectedRoute element={<EditarProducto />} roles={["admin"]} />),
+        element: page(<PrivateRoute element={<EditarProducto />} roles={["admin"]} />),
       },
       {
         path: "admin/marcas",
-        element: page(<ProtectedRoute element={<AdminMarcas />} roles={["admin"]} />),
+        element: page(<PrivateRoute element={<AdminMarcas />} roles={["admin"]} />),
       },
       { path: "*", element: <div className="alert alert-warning">404 - Página no encontrada</div> },
     ],

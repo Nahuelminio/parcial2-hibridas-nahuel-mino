@@ -1,7 +1,7 @@
 import { Navigate } from "react-router";
 import { useSession } from "../context/session.context";
 
-export default function ProtectedRoute({ element, roles = ["user", "admin"] }) {
+export default function PrivateRoute({ element, roles = ["user", "admin"] }) {
   const { usuario } = useSession();
 
   if (!usuario) return <Navigate to="/login" replace />;
