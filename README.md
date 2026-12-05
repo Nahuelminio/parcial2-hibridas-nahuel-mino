@@ -1,10 +1,37 @@
 # ORVEN — Relojería (MERN)
 
-Parcial 2 de Aplicaciones Híbridas. Tienda de relojes con backend en Node + Express + MongoDB
+Final de Aplicaciones Híbridas. Tienda de relojes con backend en Node + Express + MongoDB
 (API REST con autenticación JWT) y frontend en React con Vite.
 
 El proyecto tiene tres entidades: **usuarios**, **productos** (relojes) y **marcas**.
 Cada producto pertenece a una marca, y una marca puede no tener ningún producto.
+
+## Sitio publicado
+
+| Parte | URL |
+|---|---|
+| Frontend (FrontOffice + BackOffice) | https://parcial2-hibridas-nahuel-mino.vercel.app |
+| Backend (API REST) | https://orven-api.onrender.com |
+
+Usuarios de prueba:
+
+| Email | Contraseña | Rol | Qué puede hacer |
+|---|---|---|---|
+| `admin@orven.com` | `Orven2026` | admin | Entra al BackOffice y hace el ABM de productos y marcas |
+| `demo@orven.com` | `Demo2026` | user | Navega la parte pública con la sesión iniciada |
+
+> La API corre en el plan gratuito de Render, que apaga el servicio después de 15 minutos
+> sin tráfico. Si la primera visita tarda en responder, es el servidor despertando:
+> esperá unos segundos y recargá.
+
+## Secciones
+
+- **FrontOffice** (público): home con las categorías, listado de productos con filtros por
+  categoría y por precio máximo, detalle de cada reloj, listado de marcas y detalle de marca
+  con sus productos.
+- **BackOffice** (`/admin`, solo rol admin): alta, edición y baja de productos y de marcas.
+  Las rutas están protegidas con `PrivateRoute`, que redirige al login si no hay sesión
+  y bloquea el acceso si el usuario no tiene el rol necesario.
 
 ## Tecnologías
 
@@ -25,7 +52,7 @@ back/
 └── public/img/          imágenes de los productos
 
 front/src/
-├── components/          componentes reutilizables (Navbar, Layout, cards, formularios)
+├── components/          reutilizables (Navbar, Layout, cards, formularios, PrivateRoute)
 ├── context/             SessionProvider, el estado de la sesión
 ├── hooks/               hooks propios que piden datos a la API
 ├── pages/               una carpeta por sección (auth, productos, marcas, admin)
@@ -35,7 +62,7 @@ front/src/
 
 ## Cómo levantarlo
 
-Necesitás Node 18 o superior y una base de datos MongoDB (Atlas o local).
+Necesitás Node 20 o superior y una base de datos MongoDB (Atlas o local).
 
 ### 1. Backend
 
@@ -75,6 +102,19 @@ npm run dev
 ```
 
 El front queda en `http://localhost:5173` y pega contra `VITE_API_URL`.
+
+## Cómo está desplegado
+
+| Parte | Servicio | Configuración |
+|---|---|---|
+| Base de datos | MongoDB Atlas | Cluster `dwm4av`, base `AH20232CP1`. En Network Access está habilitado `0.0.0.0/0` para que pueda conectarse desde cualquier IP. |
+| Backend | Render (Web Service, plan free) | Root directory `back`, build `npm install`, start `npm start`. Las variables del `.env` se cargan como Environment Variables. El puerto lo asigna Render y el código lo lee con `process.env.PORT`. |
+| Frontend | Vercel (plan free) | Root directory `front`, preset Vite, build `npm run build`, salida `dist`. La variable `VITE_API_URL` apunta a la API de Render. |
+
+El archivo `front/vercel.json` redirige todas las rutas a `index.html`, para que recargar una
+URL interna como `/productos` la resuelva React Router en lugar de devolver un 404.
+
+Los dos servicios están conectados al repositorio: cada push a `main` dispara un nuevo deploy.
 
 ## Endpoints
 
